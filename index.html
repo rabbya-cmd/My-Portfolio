@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Md. Rabby Ahmmed | Dynamic Portfolio & Admin System</title>
-    <!-- html2pdf Library for Client-Side Multi-Format PDF Generation -->
+    <!-- html2pdf Library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    <!-- EmailJS SDK for SMTP / Email Dispatch -->
+    <!-- EmailJS SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
     <style>
@@ -27,7 +27,6 @@
             line-height: 1.65;
         }
 
-        /* Header & Navigation */
         header {
             background: #0f172a;
             color: white;
@@ -59,7 +58,6 @@
             text-decoration: none;
             font-size: 14px;
             font-weight: 500;
-            transition: color 0.2s;
         }
 
         nav a:hover {
@@ -70,12 +68,11 @@
             background: #2563eb;
             color: white;
             border: none;
-            padding: 7px 14px;
+            padding: 8px 15px;
             border-radius: 5px;
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;
-            transition: background 0.2s;
         }
 
         .auth-btn:hover {
@@ -86,23 +83,17 @@
             background: #dc2626;
         }
 
-        .auth-btn.logout:hover {
-            background: #b91c1c;
-        }
-
-        /* Admin Banner */
         .admin-banner {
             background: #fef3c7;
             color: #92400e;
             text-align: center;
-            padding: 8px 15px;
+            padding: 9px 15px;
             font-size: 13px;
             font-weight: 600;
             border-bottom: 1px solid #fcd34d;
             display: none;
         }
 
-        /* Hero Banner */
         .hero {
             background: linear-gradient(135deg, #1e3a8a, #2563eb, #0284c7);
             color: white;
@@ -117,7 +108,6 @@
 
         .hero p {
             font-size: 17px;
-            opacity: 0.95;
             margin-bottom: 22px;
         }
 
@@ -139,12 +129,6 @@
             font-size: 14px;
             border: none;
             cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .btn:hover {
-            background: #e0f2fe;
-            transform: translateY(-1px);
         }
 
         .btn-outline {
@@ -153,12 +137,6 @@
             border: 1.5px solid white;
         }
 
-        .btn-outline:hover {
-            background: rgba(255,255,255,0.15);
-            color: white;
-        }
-
-        /* Container & Cards */
         .container {
             max-width: 1020px;
             margin: 30px auto;
@@ -188,7 +166,6 @@
             font-size: 22px;
         }
 
-        /* Admin-only elements hidden by default */
         .admin-only {
             display: none;
         }
@@ -197,15 +174,14 @@
             display: block;
         }
 
-        body.is-admin .admin-only-inline {
-            display: inline-block;
-        }
-
         .admin-only-inline {
             display: none;
         }
 
-        /* Stats Bar (Extra Data) */
+        body.is-admin .admin-only-inline {
+            display: inline-block;
+        }
+
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -231,7 +207,6 @@
             color: #64748b;
         }
 
-        /* Dynamic Skills */
         .skills {
             display: flex;
             flex-wrap: wrap;
@@ -257,11 +232,9 @@
             color: #dc2626;
             font-weight: bold;
             cursor: pointer;
-            padding: 0;
-            font-size: 15px;
+            font-size: 16px;
         }
 
-        /* Dynamic Projects */
         .filter-bar {
             display: flex;
             gap: 8px;
@@ -329,7 +302,6 @@
             cursor: pointer;
         }
 
-        /* Inline Dynamic Add Forms */
         .dynamic-add-box {
             background: #f8fafc;
             padding: 15px;
@@ -357,7 +329,6 @@
             padding: 9px 12px;
         }
 
-        /* PDF Export Hub */
         .pdf-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -387,7 +358,7 @@
         .btn-pdf {
             background: #dc2626;
             color: white;
-            padding: 9px 16px;
+            padding: 10px 16px;
             border: none;
             border-radius: 5px;
             cursor: pointer;
@@ -400,7 +371,6 @@
             background: #b91c1c;
         }
 
-        /* SMTP & Contact Grid */
         .two-col {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -491,20 +461,22 @@
             color: #1e3a8a;
         }
 
-        /* Login Modal */
         .modal-overlay {
             position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.7);
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.75);
             display: none;
             justify-content: center;
             align-items: center;
-            z-index: 2000;
+            z-index: 9999;
             padding: 15px;
         }
 
         .modal-overlay.open {
-            display: flex;
+            display: flex !important;
         }
 
         .modal-box {
@@ -513,7 +485,7 @@
             max-width: 400px;
             padding: 26px;
             border-radius: 10px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
             position: relative;
         }
 
@@ -523,7 +495,7 @@
             right: 16px;
             background: none;
             border: none;
-            font-size: 22px;
+            font-size: 24px;
             color: #64748b;
             cursor: pointer;
         }
@@ -561,9 +533,8 @@
 
 <body>
 
-<!-- Admin Status Top Bar -->
 <div class="admin-banner" id="admin-banner">
-    🔓 Logged in as <strong>Md. Rabby Ahmmed (Admin)</strong> — Dynamic Data Editing & SMTP Settings Unlocked
+    Logged in as <strong>Md. Rabby Ahmmed (Admin)</strong> — Dynamic Data Editing & SMTP Settings Unlocked
 </div>
 
 <header>
@@ -575,7 +546,7 @@
         <a href="#projects">Projects</a>
         <a href="#pdf-hub">PDF Export</a>
         <a href="#contact">SMTP & Contact</a>
-        <button class="auth-btn" id="header-auth-btn" onclick="handleAuthClick()">Admin Login</button>
+        <button type="button" class="auth-btn" id="header-auth-btn">Admin Login</button>
     </nav>
 </header>
 
@@ -584,18 +555,17 @@
     <p>B.Sc. in Computer Science & Engineering | Uttara University</p>
     <div class="hero-actions">
         <a href="#pdf-hub" class="btn">Download PDF Reports</a>
-        <button class="btn btn-outline" id="hero-login-btn" onclick="openLoginModal()">Login to Edit Portfolio</button>
+        <button type="button" class="btn btn-outline" id="hero-login-btn">Login to Edit Portfolio</button>
     </div>
 </section>
 
-<!-- Main Printable / Exportable Portfolio Area -->
 <div class="container" id="portfolio-content">
 
     <!-- 1. ABOUT & EXTRA DATA -->
     <section class="section" id="about">
         <div class="section-header">
             <h2>About Me & Personal Profile</h2>
-            <button class="secondary-btn admin-only-inline" onclick="resetAllData()">Reset Demo Data</button>
+            <button type="button" class="secondary-btn admin-only-inline" id="reset-data-btn">Reset Demo Data</button>
         </div>
         <p>
             Hello! I am <strong>Md. Rabby Ahmmed</strong>, a dedicated Computer Science and Engineering (CSE) student at
@@ -603,7 +573,6 @@
             This web system features Role-Based Admin Authentication, live dynamic data persistence, SMTP email configuration, and multi-format PDF generation.
         </p>
 
-        <!-- Extra Data: Personal & Academic Metadata Table -->
         <table>
             <tr>
                 <th>Full Name</th>
@@ -625,7 +594,6 @@
             </tr>
         </table>
 
-        <!-- Live Dynamic Counters -->
         <div class="stats-grid">
             <div class="stat-box">
                 <h3 id="stat-skills">0</h3>
@@ -646,7 +614,7 @@
         </div>
     </section>
 
-    <!-- 2. EDUCATION & CERTIFICATIONS (EXTRA DATA) -->
+    <!-- 2. EDUCATION & CERTIFICATIONS -->
     <section class="section" id="education">
         <div class="section-header">
             <h2>Education & Certifications</h2>
@@ -660,9 +628,7 @@
                     <th>Status</th>
                 </tr>
             </thead>
-            <tbody id="cert-table-body">
-                <!-- Populated dynamically via JS -->
-            </tbody>
+            <tbody id="cert-table-body"></tbody>
         </table>
 
         <div class="dynamic-add-box admin-only">
@@ -671,7 +637,7 @@
                 <input type="text" id="cert-title" placeholder="Course / Certificate Name">
                 <input type="text" id="cert-org" placeholder="Institution / Platform">
                 <input type="text" id="cert-year" placeholder="Year / Status (e.g., 2026)">
-                <button class="primary-btn" onclick="addCertification()">Add Record</button>
+                <button type="button" class="primary-btn" id="add-cert-btn">Add Record</button>
             </div>
         </div>
     </section>
@@ -682,15 +648,13 @@
             <h2>Technical Skills</h2>
         </div>
 
-        <div class="skills" id="skills-container">
-            <!-- Dynamically rendered -->
-        </div>
+        <div class="skills" id="skills-container"></div>
 
         <div class="dynamic-add-box admin-only">
             <h4>+ [Admin] Add New Skill Dynamically</h4>
             <div class="inline-inputs">
                 <input type="text" id="new-skill-input" placeholder="e.g., PHP, MySQL, React, Node.js">
-                <button class="primary-btn" onclick="addSkill()">Add Skill</button>
+                <button type="button" class="primary-btn" id="add-skill-btn">Add Skill</button>
             </div>
         </div>
     </section>
@@ -700,16 +664,14 @@
         <div class="section-header">
             <h2>Projects Showcase</h2>
             <div class="filter-bar">
-                <button class="filter-btn active" onclick="filterProjects('All', this)">All</button>
-                <button class="filter-btn" onclick="filterProjects('Web', this)">Web</button>
-                <button class="filter-btn" onclick="filterProjects('Software', this)">Software</button>
-                <button class="filter-btn" onclick="filterProjects('Database', this)">Database</button>
+                <button type="button" class="filter-btn active" data-cat="All">All</button>
+                <button type="button" class="filter-btn" data-cat="Web">Web</button>
+                <button type="button" class="filter-btn" data-cat="Software">Software</button>
+                <button type="button" class="filter-btn" data-cat="Database">Database</button>
             </div>
         </div>
 
-        <div class="project-grid" id="projects-container">
-            <!-- Dynamically rendered -->
-        </div>
+        <div class="project-grid" id="projects-container"></div>
 
         <div class="dynamic-add-box admin-only">
             <h4>+ [Admin] Add New Project to Portfolio</h4>
@@ -723,11 +685,11 @@
                 <input type="text" id="proj-tech" placeholder="Technologies (e.g., HTML, JS, PHP)">
             </div>
             <input type="text" id="proj-desc" placeholder="Short description of the project..." style="margin-top: 10px;">
-            <button class="primary-btn" onclick="addProject()">Add Project</button>
+            <button type="button" class="primary-btn" id="add-proj-btn">Add Project</button>
         </div>
     </section>
 
-    <!-- 5. DIFFERENT TYPES OF PDF GENERATION -->
+    <!-- 5. MULTI-FORMAT PDF GENERATION -->
     <section class="section" id="pdf-hub" data-html2canvas-ignore="true">
         <div class="section-header">
             <h2>Multi-Format PDF Generation Center</h2>
@@ -740,21 +702,22 @@
             <div class="pdf-card">
                 <h3>1. Complete Portfolio PDF</h3>
                 <p>Exports the entire portfolio including About, Extra Academic Data, Skills, and all Projects.</p>
-                <button class="btn-pdf" onclick="downloadPDF('full')">Download Full Portfolio PDF</button>
+                <button type="button" class="btn-pdf" id="pdf-full-btn">Download Full Portfolio PDF</button>
             </div>
 
             <div class="pdf-card">
                 <h3>2. Official CV / Resume PDF</h3>
                 <p>Generates a clean, formal 1-page Curriculum Vitae layout tailored for job & internship applications.</p>
-                <button class="btn-pdf" onclick="downloadPDF('cv')">Download Formal CV PDF</button>
+                <button type="button" class="btn-pdf" id="pdf-cv-btn">Download Formal CV PDF</button>
             </div>
 
             <div class="pdf-card">
                 <h3>3. Project & Skills Report PDF</h3>
                 <p>Exports a technical summary report containing only your dynamic projects list and skill matrix.</p>
-                <button class="btn-pdf" onclick="downloadPDF('projects')">Download Project Report PDF</button>
+                <button type="button" class="btn-pdf" id="pdf-proj-btn">Download Project Report PDF</button>
             </div>
         </div>
+        <p id="pdf-status-msg" style="margin-top: 12px; font-size: 13px; color: #2563eb; font-weight: 600;"></p>
     </section>
 
     <!-- 6. SMTP CONFIGURATION & EMAIL DISPATCH -->
@@ -764,11 +727,10 @@
         </div>
 
         <div class="two-col">
-            <!-- Left Column: SMTP Server Settings (Locked for Visitors, Editable for Admin) -->
             <div class="smtp-box">
                 <span class="smtp-status" id="smtp-badge">SMTP Ready (Configured)</span>
                 <h3 style="font-size: 16px; margin-bottom: 6px; color: #0f172a;">SMTP Server Settings</h3>
-                <p id="smtp-lock-note" style="font-size: 12px; color: #b45309; margin-bottom: 8px;">🔒 Login as Admin to modify SMTP parameters.</p>
+                <p id="smtp-lock-note" style="font-size: 12px; color: #b45309; margin-bottom: 8px;">Login as Admin to modify SMTP parameters.</p>
 
                 <label for="smtp-host">SMTP Host</label>
                 <input type="text" id="smtp-host" value="smtp.gmail.com" disabled>
@@ -793,11 +755,10 @@
                     <input type="text" id="smtp-public-key" placeholder="Public Key" disabled>
                 </div>
 
-                <button class="secondary-btn admin-only" onclick="saveSMTPConfig()" style="width: 100%; margin-top: 5px;">Save SMTP Configuration</button>
+                <button type="button" class="secondary-btn admin-only" id="save-smtp-btn" style="width: 100%; margin-top: 5px;">Save SMTP Configuration</button>
                 <p id="smtp-save-msg" style="font-size: 12px; color: #16a34a; margin-top: 8px;"></p>
             </div>
 
-            <!-- Right Column: Contact Form using SMTP Config -->
             <div>
                 <h3 style="font-size: 16px; margin-bottom: 10px; color: #0f172a;">Send Email via Configured SMTP</h3>
                 <form id="contactForm">
@@ -825,7 +786,7 @@
 <!-- LOGIN MODAL -->
 <div class="modal-overlay" id="login-modal">
     <div class="modal-box">
-        <button class="modal-close" onclick="closeLoginModal()">×</button>
+        <button type="button" class="modal-close" id="close-modal-btn">×</button>
         <h2 style="margin-bottom: 8px;">Admin Authentication</h2>
         <p style="font-size: 13px; color: #475569; margin-bottom: 14px;">
             Sign in to unlock dynamic portfolio management and SMTP server configuration.
@@ -842,7 +803,7 @@
             <input type="text" id="login-email" value="rabby.a@uttarauniversity.edu.bd" required>
 
             <label for="login-pass">Password</label>
-            <input type="password" id="login-pass" placeholder="Enter password (rabby123)" required>
+            <input type="password" id="login-pass" value="rabby123" required>
 
             <p id="login-error" style="color: #dc2626; font-size: 13px; margin-bottom: 10px; display: none;"></p>
 
@@ -857,18 +818,27 @@
 </footer>
 
 <script>
-    // ================= 1. AUTHENTICATION & SESSION MANAGEMENT =================
-    const ADMIN_CREDENTIALS = {
-        email: "rabby.a@uttarauniversity.edu.bd",
-        username: "admin",
-        password: "rabby123"
-    };
+document.addEventListener("DOMContentLoaded", function() {
 
-    let isAdminLoggedIn = sessionStorage.getItem("rabbyAdminSession") === "true";
+    // ================= 1. AUTHENTICATION =================
+    let isAdminLoggedIn = localStorage.getItem("rabbyAdminLoggedIn") === "true";
 
-    function applyAuthUI() {
-        const headerBtn = document.getElementById("header-auth-btn");
-        const heroBtn = document.getElementById("hero-login-btn");
+    const headerAuthBtn = document.getElementById("header-auth-btn");
+    const heroLoginBtn = document.getElementById("hero-login-btn");
+    const loginModal = document.getElementById("login-modal");
+    const closeModalBtn = document.getElementById("close-modal-btn");
+    const loginForm = document.getElementById("loginForm");
+
+    function openLoginModal() {
+        document.getElementById("login-error").style.display = "none";
+        loginModal.classList.add("open");
+    }
+
+    function closeLoginModal() {
+        loginModal.classList.remove("open");
+    }
+
+    function updateAuthUI() {
         const adminBanner = document.getElementById("admin-banner");
         const accessCell = document.getElementById("access-mode-cell");
         const smtpInputs = ["smtp-host", "smtp-port", "smtp-user", "smtp-service-id", "smtp-template-id", "smtp-public-key"];
@@ -876,67 +846,74 @@
 
         if (isAdminLoggedIn) {
             document.body.classList.add("is-admin");
-            headerBtn.textContent = "Logout (Admin)";
-            headerBtn.classList.add("logout");
-            heroBtn.textContent = "Admin Mode Active ✓";
+            headerAuthBtn.textContent = "Logout (Admin)";
+            headerAuthBtn.classList.add("logout");
+            heroLoginBtn.textContent = "Admin Mode Active";
             adminBanner.style.display = "block";
             accessCell.innerHTML = "<strong style='color:#16a34a;'>Admin Authenticated (Full Edit Access)</strong>";
-            smtpNote.textContent = "🔓 Admin Unlocked: You can edit and save SMTP parameters.";
+            smtpNote.textContent = "Admin Unlocked: You can edit and save SMTP parameters.";
             smtpNote.style.color = "#166534";
-            smtpInputs.forEach(id => document.getElementById(id).disabled = false);
+            smtpInputs.forEach(function(id) {
+                document.getElementById(id).disabled = false;
+            });
         } else {
             document.body.classList.remove("is-admin");
-            headerBtn.textContent = "Admin Login";
-            headerBtn.classList.remove("logout");
-            heroBtn.textContent = "Login to Edit Portfolio";
+            headerAuthBtn.textContent = "Admin Login";
+            headerAuthBtn.classList.remove("logout");
+            heroLoginBtn.textContent = "Login to Edit Portfolio";
             adminBanner.style.display = "none";
             accessCell.textContent = "Public Visitor (Read-Only)";
-            smtpNote.textContent = "🔒 Login as Admin to modify SMTP parameters.";
+            smtpNote.textContent = "Login as Admin to modify SMTP parameters.";
             smtpNote.style.color = "#b45309";
-            smtpInputs.forEach(id => document.getElementById(id).disabled = true);
+            smtpInputs.forEach(function(id) {
+                document.getElementById(id).disabled = true;
+            });
         }
         renderAll();
     }
 
-    function handleAuthClick() {
+    headerAuthBtn.addEventListener("click", function() {
         if (isAdminLoggedIn) {
             isAdminLoggedIn = false;
-            sessionStorage.removeItem("rabbyAdminSession");
-            applyAuthUI();
+            localStorage.setItem("rabbyAdminLoggedIn", "false");
+            updateAuthUI();
         } else {
             openLoginModal();
         }
-    }
+    });
 
-    function openLoginModal() {
-        if (isAdminLoggedIn) return;
-        document.getElementById("login-error").style.display = "none";
-        document.getElementById("login-modal").classList.add("open");
-    }
+    heroLoginBtn.addEventListener("click", function() {
+        if (!isAdminLoggedIn) {
+            openLoginModal();
+        }
+    });
 
-    function closeLoginModal() {
-        document.getElementById("login-modal").classList.remove("open");
-    }
+    closeModalBtn.addEventListener("click", closeLoginModal);
 
-    document.getElementById("loginForm").addEventListener("submit", function(e) {
+    loginModal.addEventListener("click", function(e) {
+        if (e.target === loginModal) {
+            closeLoginModal();
+        }
+    });
+
+    loginForm.addEventListener("submit", function(e) {
         e.preventDefault();
         const userVal = document.getElementById("login-email").value.trim().toLowerCase();
-        const passVal = document.getElementById("login-pass").value;
+        const passVal = document.getElementById("login-pass").value.trim();
         const errEl = document.getElementById("login-error");
 
-        if ((userVal === ADMIN_CREDENTIALS.email || userVal === ADMIN_CREDENTIALS.username) && passVal === ADMIN_CREDENTIALS.password) {
+        if ((userVal === "rabby.a@uttarauniversity.edu.bd" || userVal === "admin") && passVal === "rabby123") {
             isAdminLoggedIn = true;
-            sessionStorage.setItem("rabbyAdminSession", "true");
-            document.getElementById("login-pass").value = "";
+            localStorage.setItem("rabbyAdminLoggedIn", "true");
             closeLoginModal();
-            applyAuthUI();
+            updateAuthUI();
         } else {
             errEl.textContent = "Invalid credentials! Use rabby.a@uttarauniversity.edu.bd and rabby123";
             errEl.style.display = "block";
         }
     });
 
-    // ================= 2. DEFAULT & DYNAMIC DATA (LocalStorage) =================
+    // ================= 2. DYNAMIC DATA & STORAGE =================
     const defaultData = {
         skills: ["HTML5", "CSS3", "JavaScript (ES6+)", "C Programming", "Problem Solving", "Git & GitHub", "Responsive UI"],
         projects: [
@@ -966,21 +943,18 @@
         ]
     };
 
-    let appData = JSON.parse(localStorage.getItem("rabbyPortfolioData")) || defaultData;
+    let appData;
+    try {
+        appData = JSON.parse(localStorage.getItem("rabbyPortfolioData")) || JSON.parse(JSON.stringify(defaultData));
+    } catch (err) {
+        appData = JSON.parse(JSON.stringify(defaultData));
+    }
+
     let currentFilter = "All";
 
     function saveData() {
         localStorage.setItem("rabbyPortfolioData", JSON.stringify(appData));
         updateStats();
-    }
-
-    function resetAllData() {
-        if (!isAdminLoggedIn) return;
-        if (confirm("Reset all dynamic skills, projects, and records to default?")) {
-            appData = JSON.parse(JSON.stringify(defaultData));
-            saveData();
-            renderAll();
-        }
     }
 
     function updateStats() {
@@ -989,15 +963,32 @@
         document.getElementById("stat-certs").textContent = appData.certs.length;
     }
 
+    function escapeHTML(str) {
+        return String(str).replace(/[&<>"']/g, function(m) {
+            return { '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[m];
+        });
+    }
+
     // ================= 3. RENDER FUNCTIONS =================
     function renderSkills() {
         const container = document.getElementById("skills-container");
         container.innerHTML = "";
-        appData.skills.forEach((skill, index) => {
+        appData.skills.forEach(function(skill, index) {
             const span = document.createElement("span");
             span.className = "skill-tag";
-            const delBtn = isAdminLoggedIn ? `<button onclick="removeSkill(${index})" title="Remove">×</button>` : "";
-            span.innerHTML = `${escapeHTML(skill)} ${delBtn}`;
+            span.textContent = skill;
+            if (isAdminLoggedIn) {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = "×";
+                btn.title = "Remove Skill";
+                btn.addEventListener("click", function() {
+                    appData.skills.splice(index, 1);
+                    saveData();
+                    renderSkills();
+                });
+                span.appendChild(btn);
+            }
             container.appendChild(span);
         });
     }
@@ -1005,21 +996,28 @@
     function renderProjects() {
         const container = document.getElementById("projects-container");
         container.innerHTML = "";
-        const filtered = currentFilter === "All"
-            ? appData.projects
-            : appData.projects.filter(p => p.category === currentFilter);
-
-        filtered.forEach((proj, index) => {
+        appData.projects.forEach(function(proj, index) {
+            if (currentFilter !== "All" && proj.category !== currentFilter) return;
             const card = document.createElement("div");
             card.className = "project-card";
-            const delBtn = isAdminLoggedIn ? `<button class="delete-btn" onclick="removeProject(${index})">Delete</button>` : "";
             card.innerHTML = `
-                ${delBtn}
                 <span class="badge">${escapeHTML(proj.category)}</span>
                 <h3>${escapeHTML(proj.title)}</h3>
                 <p style="font-size: 13px; color: #475569; margin-bottom: 8px;">${escapeHTML(proj.desc)}</p>
                 <p style="font-size: 12px; color: #1e40af;"><strong>Tech:</strong> ${escapeHTML(proj.tech)}</p>
             `;
+            if (isAdminLoggedIn) {
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "delete-btn";
+                delBtn.textContent = "Delete";
+                delBtn.addEventListener("click", function() {
+                    appData.projects.splice(index, 1);
+                    saveData();
+                    renderProjects();
+                });
+                card.appendChild(delBtn);
+            }
             container.appendChild(card);
         });
     }
@@ -1027,15 +1025,26 @@
     function renderCerts() {
         const tbody = document.getElementById("cert-table-body");
         tbody.innerHTML = "";
-        appData.certs.forEach((c, index) => {
+        appData.certs.forEach(function(c, index) {
             const tr = document.createElement("tr");
-            const delBtn = isAdminLoggedIn ? `<button onclick="removeCert(${index})" style="float:right; color:#dc2626; border:none; background:none; cursor:pointer;">[×]</button>` : "";
             tr.innerHTML = `
                 <td><strong>${escapeHTML(c.title)}</strong></td>
                 <td>${escapeHTML(c.org)}</td>
                 <td>CSE / Technical</td>
-                <td>${escapeHTML(c.year)} ${delBtn}</td>
+                <td class="year-cell">${escapeHTML(c.year)}</td>
             `;
+            if (isAdminLoggedIn) {
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.textContent = " [×]";
+                delBtn.style.cssText = "float:right; color:#dc2626; border:none; background:none; cursor:pointer; font-weight:bold;";
+                delBtn.addEventListener("click", function() {
+                    appData.certs.splice(index, 1);
+                    saveData();
+                    renderCerts();
+                });
+                tr.querySelector(".year-cell").appendChild(delBtn);
+            }
             tbody.appendChild(tr);
         });
     }
@@ -1047,9 +1056,16 @@
         updateStats();
     }
 
-    // ================= 4. ADD / DELETE DYNAMIC DATA (ADMIN ONLY) =================
-    function addSkill() {
-        if (!isAdminLoggedIn) return alert("Please login as Admin first.");
+    // ================= 4. ADD / RESET EVENT LISTENERS =================
+    document.getElementById("reset-data-btn").addEventListener("click", function() {
+        if (confirm("Reset all dynamic skills, projects, and records to default?")) {
+            appData = JSON.parse(JSON.stringify(defaultData));
+            saveData();
+            renderAll();
+        }
+    });
+
+    document.getElementById("add-skill-btn").addEventListener("click", function() {
         const input = document.getElementById("new-skill-input");
         const val = input.value.trim();
         if (val) {
@@ -1058,17 +1074,9 @@
             saveData();
             renderSkills();
         }
-    }
+    });
 
-    function removeSkill(index) {
-        if (!isAdminLoggedIn) return;
-        appData.skills.splice(index, 1);
-        saveData();
-        renderSkills();
-    }
-
-    function addProject() {
-        if (!isAdminLoggedIn) return alert("Please login as Admin first.");
+    document.getElementById("add-proj-btn").addEventListener("click", function() {
         const title = document.getElementById("proj-title").value.trim();
         const category = document.getElementById("proj-category").value;
         const tech = document.getElementById("proj-tech").value.trim();
@@ -1080,10 +1088,10 @@
         }
 
         appData.projects.unshift({
-            title,
-            category,
+            title: title,
+            category: category,
             tech: tech || "HTML, CSS, JavaScript",
-            desc
+            desc: desc
         });
 
         document.getElementById("proj-title").value = "";
@@ -1091,24 +1099,9 @@
         document.getElementById("proj-desc").value = "";
         saveData();
         renderProjects();
-    }
+    });
 
-    function removeProject(index) {
-        if (!isAdminLoggedIn) return;
-        appData.projects.splice(index, 1);
-        saveData();
-        renderProjects();
-    }
-
-    function filterProjects(category, btn) {
-        currentFilter = category;
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderProjects();
-    }
-
-    function addCertification() {
-        if (!isAdminLoggedIn) return alert("Please login as Admin first.");
+    document.getElementById("add-cert-btn").addEventListener("click", function() {
         const title = document.getElementById("cert-title").value.trim();
         const org = document.getElementById("cert-org").value.trim();
         const year = document.getElementById("cert-year").value.trim();
@@ -1118,100 +1111,155 @@
             return;
         }
 
-        appData.certs.push({ title, org, year: year || "2026" });
+        appData.certs.push({ title: title, org: org, year: year || "2026" });
         document.getElementById("cert-title").value = "";
         document.getElementById("cert-org").value = "";
         document.getElementById("cert-year").value = "";
         saveData();
         renderCerts();
-    }
+    });
 
-    function removeCert(index) {
-        if (!isAdminLoggedIn) return;
-        appData.certs.splice(index, 1);
-        saveData();
-        renderCerts();
-    }
+    document.querySelectorAll(".filter-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+            currentFilter = btn.getAttribute("data-cat");
+            document.querySelectorAll(".filter-btn").forEach(function(b) {
+                b.classList.remove("active");
+            });
+            btn.classList.add("active");
+            renderProjects();
+        });
+    });
 
     // ================= 5. MULTI-FORMAT PDF GENERATION =================
-    function downloadPDF(type) {
-        let elementToPrint;
-        let filename = "Md_Rabby_Ahmmed_Portfolio.pdf";
-
-        if (type === "full") {
-            elementToPrint = document.getElementById("portfolio-content");
-            filename = "Md_Rabby_Ahmmed_Full_Portfolio.pdf";
-        } else if (type === "cv") {
-            filename = "Md_Rabby_Ahmmed_CV.pdf";
-            elementToPrint = document.createElement("div");
-            elementToPrint.style.padding = "30px";
-            elementToPrint.style.fontFamily = "Arial, sans-serif";
-            elementToPrint.innerHTML = `
-                <div style="border-bottom: 2px solid #1e3a8a; padding-bottom: 12px; margin-bottom: 18px;">
-                    <h1 style="color: #1e3a8a; margin: 0;">Md. Rabby Ahmmed</h1>
-                    <p style="margin: 4px 0; color: #334155;">Department of Computer Science & Engineering, Uttara University</p>
-                    <p style="margin: 0; font-size: 13px; color: #475569;">Email: rabby.a@uttarauniversity.edu.bd | Location: Dhaka, Bangladesh</p>
-                </div>
-                <h3 style="color: #1e40af; margin-bottom: 6px;">Career Objective</h3>
-                <p style="font-size: 13px; margin-bottom: 16px;">Motivated Computer Science and Engineering student seeking opportunities to apply web programming, problem-solving, and software engineering skills in real-world projects.</p>
-                <h3 style="color: #1e40af; margin-bottom: 6px;">Education & Certifications</h3>
-                <ul style="font-size: 13px; margin-bottom: 16px; padding-left: 18px;">
-                    ${appData.certs.map(c => `<li><strong>${escapeHTML(c.title)}</strong> — ${escapeHTML(c.org)} (${escapeHTML(c.year)})</li>`).join("")}
-                </ul>
-                <h3 style="color: #1e40af; margin-bottom: 6px;">Technical Skills</h3>
-                <p style="font-size: 13px; margin-bottom: 16px;">${appData.skills.map(s => escapeHTML(s)).join(" • ")}</p>
-                <h3 style="color: #1e40af; margin-bottom: 6px;">Key Academic Projects</h3>
-                ${appData.projects.map(p => `
-                    <div style="margin-bottom: 10px; font-size: 13px;">
-                        <strong>${escapeHTML(p.title)}</strong> [${escapeHTML(p.tech)}]<br>
-                        <span>${escapeHTML(p.desc)}</span>
+    function generateCustomHTML(type) {
+        if (type === "cv") {
+            return `
+                <div style="padding: 25px; font-family: Arial, sans-serif; color: #1e293b;">
+                    <div style="border-bottom: 2px solid #1e3a8a; padding-bottom: 12px; margin-bottom: 18px;">
+                        <h1 style="color: #1e3a8a; margin: 0;">Md. Rabby Ahmmed</h1>
+                        <p style="margin: 4px 0; color: #334155;">Department of Computer Science & Engineering, Uttara University</p>
+                        <p style="margin: 0; font-size: 13px; color: #475569;">Email: rabby.a@uttarauniversity.edu.bd | Dhaka, Bangladesh</p>
                     </div>
-                `).join("")}
-            `;
-        } else if (type === "projects") {
-            filename = "Md_Rabby_Ahmmed_Projects_Report.pdf";
-            elementToPrint = document.createElement("div");
-            elementToPrint.style.padding = "30px";
-            elementToPrint.style.fontFamily = "Arial, sans-serif";
-            elementToPrint.innerHTML = `
-                <h2 style="color: #1e3a8a; border-bottom: 2px solid #2563eb; padding-bottom: 8px;">Technical Projects & Skills Report</h2>
-                <p style="font-size: 13px; margin: 10px 0 20px;"><strong>Prepared by:</strong> Md. Rabby Ahmmed (rabby.a@uttarauniversity.edu.bd)</p>
-                <h3 style="color: #1e40af;">Skill Inventory (${appData.skills.length})</h3>
-                <p style="font-size: 13px; margin-bottom: 20px;">${appData.skills.map(s => escapeHTML(s)).join(", ")}</p>
-                <h3 style="color: #1e40af;">Project Portfolio (${appData.projects.length})</h3>
-                <table style="width:100%; border-collapse: collapse; font-size: 12px; margin-top: 10px;">
-                    <tr style="background:#f1f5f9;">
-                        <th style="border:1px solid #cbd5e1; padding:8px;">Project Name</th>
-                        <th style="border:1px solid #cbd5e1; padding:8px;">Category</th>
-                        <th style="border:1px solid #cbd5e1; padding:8px;">Technologies</th>
-                        <th style="border:1px solid #cbd5e1; padding:8px;">Description</th>
-                    </tr>
+                    <h3 style="color: #1e40af; margin-bottom: 6px;">Career Objective</h3>
+                    <p style="font-size: 13px; margin-bottom: 16px;">Motivated Computer Science and Engineering student seeking opportunities to apply web programming, problem-solving, and software engineering skills in real-world projects.</p>
+                    <h3 style="color: #1e40af; margin-bottom: 6px;">Education & Certifications</h3>
+                    <ul style="font-size: 13px; margin-bottom: 16px; padding-left: 18px;">
+                        ${appData.certs.map(c => `<li><strong>${escapeHTML(c.title)}</strong> — ${escapeHTML(c.org)} (${escapeHTML(c.year)})</li>`).join("")}
+                    </ul>
+                    <h3 style="color: #1e40af; margin-bottom: 6px;">Technical Skills</h3>
+                    <p style="font-size: 13px; margin-bottom: 16px;">${appData.skills.map(s => escapeHTML(s)).join(" • ")}</p>
+                    <h3 style="color: #1e40af; margin-bottom: 6px;">Key Academic Projects</h3>
                     ${appData.projects.map(p => `
-                        <tr>
-                            <td style="border:1px solid #cbd5e1; padding:8px;"><strong>${escapeHTML(p.title)}</strong></td>
-                            <td style="border:1px solid #cbd5e1; padding:8px;">${escapeHTML(p.category)}</td>
-                            <td style="border:1px solid #cbd5e1; padding:8px;">${escapeHTML(p.tech)}</td>
-                            <td style="border:1px solid #cbd5e1; padding:8px;">${escapeHTML(p.desc)}</td>
-                        </tr>
+                        <div style="margin-bottom: 10px; font-size: 13px;">
+                            <strong>${escapeHTML(p.title)}</strong> [${escapeHTML(p.tech)}]<br>
+                            <span>${escapeHTML(p.desc)}</span>
+                        </div>
                     `).join("")}
-                </table>
+                </div>
+            `;
+        } else {
+            return `
+                <div style="padding: 25px; font-family: Arial, sans-serif; color: #1e293b;">
+                    <h2 style="color: #1e3a8a; border-bottom: 2px solid #2563eb; padding-bottom: 8px;">Technical Projects & Skills Report</h2>
+                    <p style="font-size: 13px; margin: 10px 0 20px;"><strong>Prepared by:</strong> Md. Rabby Ahmmed (rabby.a@uttarauniversity.edu.bd)</p>
+                    <h3 style="color: #1e40af;">Skill Inventory (${appData.skills.length})</h3>
+                    <p style="font-size: 13px; margin-bottom: 20px;">${appData.skills.map(s => escapeHTML(s)).join(", ")}</p>
+                    <h3 style="color: #1e40af;">Project Portfolio (${appData.projects.length})</h3>
+                    <table style="width:100%; border-collapse: collapse; font-size: 12px; margin-top: 10px;">
+                        <tr style="background:#f1f5f9;">
+                            <th style="border:1px solid #cbd5e1; padding:8px; text-align:left;">Project Name</th>
+                            <th style="border:1px solid #cbd5e1; padding:8px; text-align:left;">Category</th>
+                            <th style="border:1px solid #cbd5e1; padding:8px; text-align:left;">Technologies</th>
+                            <th style="border:1px solid #cbd5e1; padding:8px; text-align:left;">Description</th>
+                        </tr>
+                        ${appData.projects.map(p => `
+                            <tr>
+                                <td style="border:1px solid #cbd5e1; padding:8px;"><strong>${escapeHTML(p.title)}</strong></td>
+                                <td style="border:1px solid #cbd5e1; padding:8px;">${escapeHTML(p.category)}</td>
+                                <td style="border:1px solid #cbd5e1; padding:8px;">${escapeHTML(p.tech)}</td>
+                                <td style="border:1px solid #cbd5e1; padding:8px;">${escapeHTML(p.desc)}</td>
+                            </tr>
+                        `).join("")}
+                    </table>
+                </div>
             `;
         }
-
-        const opt = {
-            margin: 0.4,
-            filename: filename,
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2 },
-            jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
-        };
-
-        html2pdf().set(opt).from(elementToPrint).save();
     }
 
+    function downloadPDF(type) {
+        const statusMsg = document.getElementById("pdf-status-msg");
+        statusMsg.textContent = "Generating PDF document, please wait...";
+
+        let filename = "Md_Rabby_Ahmmed_Portfolio.pdf";
+        if (type === "cv") filename = "Md_Rabby_Ahmmed_CV.pdf";
+        if (type === "projects") filename = "Md_Rabby_Ahmmed_Projects_Report.pdf";
+
+        if (typeof html2pdf !== "undefined") {
+            let targetElement;
+            let tempWrapper = null;
+
+            if (type === "full") {
+                targetElement = document.getElementById("portfolio-content");
+            } else {
+                tempWrapper = document.createElement("div");
+                tempWrapper.innerHTML = generateCustomHTML(type);
+                document.body.appendChild(tempWrapper);
+                targetElement = tempWrapper;
+            }
+
+            const opt = {
+                margin: 0.4,
+                filename: filename,
+                image: { type: "jpeg", quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: "in", format: "a4", orientation: "portrait" }
+            };
+
+            html2pdf().set(opt).from(targetElement).save().then(function() {
+                if (tempWrapper) document.body.removeChild(tempWrapper);
+                statusMsg.textContent = "Downloaded: " + filename;
+            }).catch(function() {
+                if (tempWrapper) document.body.removeChild(tempWrapper);
+                fallbackPrintPDF(type, filename);
+            });
+        } else {
+            fallbackPrintPDF(type, filename);
+        }
+    }
+
+    function fallbackPrintPDF(type, filename) {
+        const statusMsg = document.getElementById("pdf-status-msg");
+        statusMsg.textContent = "Opening Print-to-PDF dialog for " + filename;
+        if (type === "full") {
+            window.print();
+        } else {
+            const win = window.open("", "_blank");
+            win.document.write("<html><head><title>" + filename + "</title></head><body>" + generateCustomHTML(type) + "</body></html>");
+            win.document.close();
+            win.print();
+        }
+    }
+
+    document.getElementById("pdf-full-btn").addEventListener("click", function() { downloadPDF("full"); });
+    document.getElementById("pdf-cv-btn").addEventListener("click", function() { downloadPDF("cv"); });
+    document.getElementById("pdf-proj-btn").addEventListener("click", function() { downloadPDF("projects"); });
+
     // ================= 6. SMTP CONFIGURATION & EMAIL HANDLER =================
-    function saveSMTPConfig() {
-        if (!isAdminLoggedIn) return alert("Login as Admin to save SMTP settings.");
+    function loadSMTPConfig() {
+        try {
+            const saved = JSON.parse(localStorage.getItem("rabbySMTPConfig"));
+            if (saved) {
+                document.getElementById("smtp-host").value = saved.host || "smtp.gmail.com";
+                document.getElementById("smtp-port").value = saved.port || "587 (TLS)";
+                document.getElementById("smtp-user").value = saved.user || "rabby.a@uttarauniversity.edu.bd";
+                document.getElementById("smtp-service-id").value = saved.serviceId || "";
+                document.getElementById("smtp-template-id").value = saved.templateId || "";
+                document.getElementById("smtp-public-key").value = saved.publicKey || "";
+            }
+        } catch (e) {}
+    }
+
+    document.getElementById("save-smtp-btn").addEventListener("click", function() {
         const config = {
             host: document.getElementById("smtp-host").value,
             port: document.getElementById("smtp-port").value,
@@ -1221,21 +1269,9 @@
             publicKey: document.getElementById("smtp-public-key").value.trim()
         };
         localStorage.setItem("rabbySMTPConfig", JSON.stringify(config));
-        document.getElementById("smtp-save-msg").textContent = "✓ SMTP settings saved to browser configuration.";
+        document.getElementById("smtp-save-msg").textContent = "SMTP settings saved to browser configuration.";
         document.getElementById("smtp-badge").textContent = config.serviceId ? "SMTP + Live Relay Active" : "SMTP Configured (Local Mode)";
-    }
-
-    function loadSMTPConfig() {
-        const saved = JSON.parse(localStorage.getItem("rabbySMTPConfig"));
-        if (saved) {
-            document.getElementById("smtp-host").value = saved.host || "smtp.gmail.com";
-            document.getElementById("smtp-port").value = saved.port || "587 (TLS)";
-            document.getElementById("smtp-user").value = saved.user || "rabby.a@uttarauniversity.edu.bd";
-            document.getElementById("smtp-service-id").value = saved.serviceId || "";
-            document.getElementById("smtp-template-id").value = saved.templateId || "";
-            document.getElementById("smtp-public-key").value = saved.publicKey || "";
-        }
-    }
+    });
 
     document.getElementById("contactForm").addEventListener("submit", function(e) {
         e.preventDefault();
@@ -1261,37 +1297,32 @@
                 subject: subject,
                 message: message,
                 to_email: receiver
-            }).then(() => {
+            }).then(function() {
                 log.innerHTML = `<div style="background:#dcfce7; color:#166534; padding:10px; border-radius:6px;">
-                    <strong>✓ Email Sent via Live SMTP Relay!</strong><br>
+                    <strong>Email Sent via Live SMTP Relay!</strong><br>
                     Recipient: ${escapeHTML(receiver)} | Host: ${escapeHTML(host)}
                 </div>`;
                 document.getElementById("contactForm").reset();
-            }).catch(err => {
+            }).catch(function(err) {
                 log.innerHTML = `<div style="background:#fee2e2; color:#991b1b; padding:10px; border-radius:6px;">
                     SMTP Relay Error: ${escapeHTML(JSON.stringify(err))}
                 </div>`;
             });
         } else {
             log.innerHTML = `<div style="background:#dcfce7; color:#166534; padding:10px; border-radius:6px;">
-                <strong>✓ SMTP Packet Dispatched!</strong><br>
+                <strong>SMTP Packet Dispatched!</strong><br>
                 <strong>Server:</strong> ${escapeHTML(host)} (Port ${escapeHTML(port)})<br>
                 <strong>To:</strong> ${escapeHTML(receiver)} | <strong>From:</strong> ${escapeHTML(name)} (${escapeHTML(email)})<br>
-                <a href="mailto:${encodeURIComponent(receiver)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}" style="color:#1e40af; font-weight:bold;">Open in Default Mail Client ↗</a>
+                <a href="mailto:${encodeURIComponent(receiver)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}" style="color:#1e40af; font-weight:bold;">Open in Default Mail Client</a>
             </div>`;
             document.getElementById("contactForm").reset();
         }
     });
 
-    function escapeHTML(str) {
-        return String(str).replace(/[&<>"']/g, m => ({
-            '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
-        }[m]));
-    }
-
-    // Initialize App
+    // Initialize Application
     loadSMTPConfig();
-    applyAuthUI();
+    updateAuthUI();
+});
 </script>
 
 </body>
