@@ -7,6 +7,9 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <style>
 * {
@@ -496,13 +499,40 @@ footer {
 
     .hero h1 { font-size: 26px; }
 }
+
+/* ===== PORTFOLIO ENHANCEMENTS ===== */
+.theme-toggle{background:#334155;color:#fff;border:0;padding:8px 12px;border-radius:5px;cursor:pointer;font-size:13px}
+body.dark-theme{background:#0b1220;color:#e2e8f0}
+body.dark-theme .section,body.dark-theme .smtp-box,body.dark-theme .project-card,body.dark-theme .pdf-card,body.dark-theme .dynamic-add-box{background:#172033;color:#e2e8f0;border-color:#334155}
+body.dark-theme h2,body.dark-theme .project-card h3,body.dark-theme label{color:#93c5fd}
+body.dark-theme p,body.dark-theme td{color:#cbd5e1}
+body.dark-theme th{background:#263449;color:#bfdbfe}
+body.dark-theme input,body.dark-theme textarea,body.dark-theme select{background:#0f172a;color:#e2e8f0;border-color:#475569}
+.profile-photo{width:118px;height:118px;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,.85);display:block;margin:0 auto 16px;background:#dbeafe}
+.admin-tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.admin-tool-card{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:15px}
+body.dark-theme .admin-tool-card{background:#172033;border-color:#334155}
+.admin-tool-card h3{font-size:16px;color:#1e40af;margin-bottom:8px}
+body.dark-theme .admin-tool-card h3{color:#93c5fd}
+.admin-tool-card button{margin:4px 4px 4px 0}
+.admin-list-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}
+.admin-list-item button{padding:5px 9px}
+.social-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.social-links a{color:#38bdf8;text-decoration:none;font-weight:600}
+#maintenance-screen{display:none;position:fixed;inset:0;z-index:99999;background:#0f172a;color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
+#maintenance-screen.active{display:flex}
+#maintenance-screen .maintenance-card{max-width:520px}
+#maintenance-screen h1{font-size:30px;margin-bottom:12px}
+#custom-section-preview{display:none;border:1px dashed #64748b;padding:12px;border-radius:7px;margin-top:10px}
+@media(max-width:650px){.profile-photo{width:95px;height:95px}.admin-tools-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 
 <div class="admin-banner" id="admin-banner">
-    Logged in as <strong>Md. Rabby Ahmmed (Admin)</strong>
-    — Dynamic Data Editing & SMTP Settings Unlocked
+    Logged in as <strong>Firebase Admin</strong>
+    — Authenticated Portfolio Management
 </div>
 
 <header>
@@ -515,6 +545,9 @@ footer {
         <a href="#projects">Projects</a>
         <a href="#pdf-hub">PDF Export</a>
         <a href="#contact">SMTP & Contact</a>
+
+
+        <button type="button" class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">🌙 Theme</button>
 
         <button type="button" class="auth-btn"
             id="header-auth-btn" onclick="toggleAuth()">
@@ -532,10 +565,10 @@ footer {
         autocomplete="on">
 
         <div class="login-field">
-            <label for="login-email">Admin Email / Username</label>
-            <input type="text"
+            <label for="login-email">Admin Email</label>
+            <input type="email"
                 id="login-email"
-                value="rabby.a@uttarauniversity.edu.bd"
+                placeholder="Enter your Firebase Admin email"
                 autocomplete="username"
                 required>
         </div>
@@ -544,7 +577,7 @@ footer {
             <label for="login-pass">Password</label>
             <input type="password"
                 id="login-pass"
-                value="rabby123"
+                placeholder="Enter your Firebase password"
                 autocomplete="current-password"
                 required>
         </div>
@@ -572,6 +605,7 @@ footer {
 <!-- HERO SECTION -->
 <section class="hero" id="home">
 
+    <img id="profile-photo" class="profile-photo" alt="Profile photo" src="" style="display:none;">
     <h1>Md. Rabby Ahmmed</h1>
 
     <p>
@@ -597,6 +631,70 @@ footer {
 
 <div class="container" id="portfolio-content">
 
+    <!-- ADMIN DASHBOARD: ADDITIONAL PORTFOLIO CONTROLS -->
+    <section class="section admin-only" id="admin-dashboard">
+        <div class="section-header"><h2>Portfolio Admin Dashboard</h2></div>
+        <p style="font-size:13px;color:#64748b;margin-bottom:15px;">Manage appearance, profile preview, social links, SEO, custom sections and shared cloud records. Profile image upload and visitor count remain browser-local until a paid Storage/server-side analytics option is configured.</p>
+        <div class="admin-tools-grid">
+            <div class="admin-tool-card">
+                <h3>Profile Image</h3>
+                <label for="profile-image-input">Choose a profile image</label>
+                <input type="file" id="profile-image-input" accept="image/png,image/jpeg,image/webp">
+                <button type="button" class="secondary-btn" onclick="removeProfileImage()">Remove Image</button>
+            </div>
+            <div class="admin-tool-card">
+                <h3>About Section Editor</h3>
+                <label for="about-name-input">Full Name</label><input id="about-name-input" maxlength="100">
+                <label for="about-email-input">University Email</label><input id="about-email-input" type="email" maxlength="150">
+                <label for="about-department-input">Department</label><input id="about-department-input" maxlength="120">
+                <label for="about-institution-input">Institution</label><input id="about-institution-input" maxlength="150">
+                <label for="about-focus-input">Core Focus</label><input id="about-focus-input" maxlength="180">
+                <label for="about-description-input">About Description</label><textarea id="about-description-input" rows="5" maxlength="2000"></textarea>
+                <button type="button" class="primary-btn" onclick="saveAboutSection()">Save About Section</button>
+                <p style="font-size:12px;color:#64748b;margin-top:7px">Saved to Firebase for all visitors after a successful cloud save.</p>
+            </div>
+            <div class="admin-tool-card">
+                <h3>Social Links Manager</h3>
+                <label for="social-github">GitHub URL</label><input id="social-github" type="url" placeholder="https://github.com/username">
+                <label for="social-linkedin">LinkedIn URL</label><input id="social-linkedin" type="url" placeholder="https://linkedin.com/in/username">
+                <label for="social-facebook">Facebook URL (optional)</label><input id="social-facebook" type="url" placeholder="https://facebook.com/username">
+                <button type="button" class="primary-btn" onclick="saveSocialLinks()">Save Social Links</button>
+            </div>
+            <div class="admin-tool-card">
+                <h3>SEO Settings</h3>
+                <label for="seo-title">Page Title</label><input id="seo-title" maxlength="70" placeholder="Portfolio page title">
+                <label for="seo-description">Meta Description</label><textarea id="seo-description" rows="3" maxlength="160" placeholder="Short description for search engines"></textarea>
+                <button type="button" class="primary-btn" onclick="saveSEOSettings()">Save SEO Settings</button>
+            </div>
+            <div class="admin-tool-card">
+                <h3>Custom Section Manager</h3>
+                <label for="custom-section-title">Section Title</label><input id="custom-section-title" maxlength="60" placeholder="e.g. My Experience">
+                <label for="custom-section-content">Section Content</label><textarea id="custom-section-content" rows="3" maxlength="1500" placeholder="Write section content..."></textarea>
+                <button type="button" class="secondary-btn" onclick="previewCustomSection()">Preview</button>
+                <button type="button" class="primary-btn" onclick="saveCustomSection()">Save Section</button>
+                <div id="custom-section-preview"><strong id="custom-preview-title"></strong><p id="custom-preview-content"></p></div>
+                <div id="custom-section-list" style="margin-top:10px"></div>
+            </div>
+            <div class="admin-tool-card">
+                <h3>Maintenance Mode</h3>
+                <p style="font-size:13px;margin-bottom:8px">Global maintenance status is stored in Firebase and shown to visitors.</p>
+                <button type="button" class="secondary-btn" onclick="setMaintenanceMode(true)">Enable Maintenance</button>
+                <button type="button" class="secondary-btn" onclick="setMaintenanceMode(false)">Disable</button>
+                <p id="maintenance-status" aria-live="polite"></p>
+            </div>
+            <div class="admin-tool-card">
+                <h3>Visitor & Message Demo</h3>
+                <p>Visits on this browser: <strong id="local-visitor-count">0</strong> <small>(local demo counter)</small></p>
+                <p style="font-size:12px;color:#64748b">This is a browser-local demo counter, not a global analytics count.</p>
+                <button type="button" class="secondary-btn" onclick="renderLocalMessages()">Refresh Messages</button>
+                <div id="local-message-list" style="margin-top:8px;max-height:180px;overflow:auto"></div>
+            </div>
+        </div>
+        <p id="admin-tools-status" role="status" style="margin-top:12px;color:#15803d;font-size:13px"></p>
+    </section>
+    <div id="custom-sections-container"></div>
+
+
     <!-- ABOUT SECTION -->
     <section class="section" id="about">
 
@@ -610,37 +708,28 @@ footer {
             </button>
         </div>
 
-        <p>
-            Hello! I am <strong>Md. Rabby Ahmmed</strong>,
-            a dedicated Computer Science and Engineering
-            (CSE) student at <strong>Uttara University</strong>.
-
-            I specialize in full-stack web development,
-            structured programming, and database-driven applications.
-
-            This web system features Role-Based Admin Authentication,
-            dynamic data persistence, SMTP email configuration,
-            and multi-format PDF generation.
+        <p id="about-description-display">
+            Hello! I am <strong>Md. Rabby Ahmmed</strong>, a dedicated Computer Science and Engineering (CSE) student at <strong>Uttara University</strong>. I specialize in full-stack web development, structured programming, and database-driven applications. This web system features Role-Based Admin Authentication, dynamic data persistence, SMTP email configuration, and multi-format PDF generation.
         </p>
 
         <table>
             <tr>
                 <th>Full Name</th>
-                <td>Md. Rabby Ahmmed</td>
+                <td id="about-name-display">Md. Rabby Ahmmed</td>
                 <th>University Email</th>
-                <td>rabby.a@uttarauniversity.edu.bd</td>
+                <td id="about-email-display">rabby.a@uttarauniversity.edu.bd</td>
             </tr>
 
             <tr>
                 <th>Department</th>
-                <td>Computer Science & Engineering (CSE)</td>
+                <td id="about-department-display">Computer Science & Engineering (CSE)</td>
                 <th>Institution</th>
-                <td>Uttara University, Dhaka, Bangladesh</td>
+                <td id="about-institution-display">Uttara University, Dhaka, Bangladesh</td>
             </tr>
 
             <tr>
                 <th>Core Focus</th>
-                <td>Web Programming, C/C++, JavaScript</td>
+                <td id="about-focus-display">Web Programming, C/C++, JavaScript</td>
                 <th>Access Mode</th>
                 <td id="access-mode-cell">
                     Public Visitor (Read-Only)
@@ -1004,7 +1093,10 @@ footer {
 <footer>
     <p>© 2026 Md. Rabby Ahmmed | Department of CSE, Uttara University</p>
     <p>Dynamic Web Application with Demo Admin Login, Multi-PDF Export & EmailJS Integration</p>
+    <div class="social-links" id="public-social-links"></div>
 </footer>
+
+<div id="maintenance-screen" aria-live="polite"><div class="maintenance-card"><h1>Website Under Maintenance</h1><p>We are making a few updates. Please check back soon.</p><button class="primary-btn" type="button" onclick="closeMaintenancePreview()">Close Preview</button></div></div>
 
 <script>
 
@@ -1027,10 +1119,37 @@ function safeSet(key, val) {
     }
 }
 
+// ================= FIREBASE CONFIGURATION =================
+// This is the Web App configuration from your Firebase project.
+const firebaseConfig = {
+    apiKey: "AIzaSyCXYHtfcTOjDgiAmmDZp2_6CulKlS_Q6A4",
+    authDomain: "my-porfolio-4a07f.firebaseapp.com",
+    projectId: "my-porfolio-4a07f",
+    storageBucket: "my-porfolio-4a07f.firebasestorage.app",
+    messagingSenderId: "1033354467383",
+    appId: "1:1033354467383:web:1f692d64a286b6098d07b2",
+    measurementId: "G-W4YTFB80QM"
+};
+
+let firebaseApp = null;
+let firebaseAuth = null;
+let firestoreDB = null;
+let firebaseReady = false;
+
+try {
+    if (typeof firebase !== "undefined") {
+        firebaseApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+        firebaseAuth = firebase.auth();
+        firestoreDB = firebase.firestore();
+        firebaseReady = true;
+    }
+} catch (firebaseError) {
+    console.error("Firebase initialization failed:", firebaseError);
+}
+
 // ================= AUTHENTICATION =================
 
-let isAdminLoggedIn =
-    safeGet("rabbyAdminLoggedIn") === "true";
+let isAdminLoggedIn = false;
 
 function openDrawer() {
 
@@ -1063,55 +1182,36 @@ document.addEventListener("keydown", function(event) {
 });
 
 function toggleAuth() {
-
     if (isAdminLoggedIn) {
-
-        isAdminLoggedIn = false;
-
-        safeSet("rabbyAdminLoggedIn", "false");
-
-        updateAuthUI();
-
+        if (firebaseAuth) {
+            firebaseAuth.signOut().catch(err => console.error("Sign out failed:", err));
+        }
     } else {
-
         openDrawer();
-
     }
 }
 
-function handleLoginSubmit(e) {
-
+async function handleLoginSubmit(e) {
     e.preventDefault();
-
-    const userVal = document.getElementById("login-email")
-        .value.trim().toLowerCase();
-
-    const passVal = document.getElementById("login-pass")
-        .value.trim();
-
+    const email = document.getElementById("login-email").value.trim();
+    const password = document.getElementById("login-pass").value;
     const errEl = document.getElementById("login-error");
+    errEl.style.display = "none";
 
-    if (
-        (userVal === "rabby.a@uttarauniversity.edu.bd" ||
-        userVal === "admin") &&
-        passVal === "rabby123"
-    ) {
-
-        isAdminLoggedIn = true;
-
-        safeSet("rabbyAdminLoggedIn", "true");
-
-        closeDrawer();
-
-        updateAuthUI();
-
-    } else {
-
-        errEl.textContent =
-            "Invalid credentials! Please check your email and password.";
-
+    if (!firebaseReady || !firebaseAuth) {
+        errEl.textContent = "Firebase could not load. Check your internet connection and reload the page.";
         errEl.style.display = "block";
+        return;
+    }
 
+    try {
+        await firebaseAuth.signInWithEmailAndPassword(email, password);
+        document.getElementById("admin-login-form").reset();
+        closeDrawer();
+    } catch (error) {
+        console.error("Firebase login failed:", error);
+        errEl.textContent = "Login failed. Check your Firebase Admin email and password.";
+        errEl.style.display = "block";
     }
 }
 
@@ -1181,11 +1281,21 @@ function updateAuthUI() {
     }
 
     renderAll();
+    if (isAdminLoggedIn) loadAdminToolValues();
 }
 
 // ================= DEFAULT DATA =================
 
 const defaultData = {
+
+    about: {
+        name: "Md. Rabby Ahmmed",
+        email: "rabby.a@uttarauniversity.edu.bd",
+        department: "Computer Science & Engineering (CSE)",
+        institution: "Uttara University, Dhaka, Bangladesh",
+        focus: "Web Programming, C/C++, JavaScript",
+        description: "Hello! I am Md. Rabby Ahmmed, a dedicated Computer Science and Engineering (CSE) student at Uttara University. I specialize in full-stack web development, structured programming, and database-driven applications. This web system features Role-Based Admin Authentication, dynamic data persistence, SMTP email configuration, and multi-format PDF generation."
+    },
 
     skills: [
         "HTML5",
@@ -1221,6 +1331,9 @@ const defaultData = {
         }
 
     ],
+
+    customSections: [],
+    socialLinks: { github: "", linkedin: "", facebook: "" },
 
     certs: [
 
@@ -1261,14 +1374,87 @@ try {
 
 }
 
+// Backward-compatible defaults for previously saved portfolio data
+appData.about = Object.assign({}, defaultData.about, appData.about || {});
+appData.customSections = Array.isArray(appData.customSections) ? appData.customSections : [];
+appData.socialLinks = appData.socialLinks || { github: "", linkedin: "", facebook: "" };
+
 let currentFilter = "All";
 
 function saveData() {
-
     safeSet("rabbyPortfolioData", JSON.stringify(appData));
-
     updateStats();
 
+    if (isAdminLoggedIn && firestoreDB) {
+        firestoreDB.collection("portfolio").doc("main").set(appData)
+            .then(() => toolStatus("Portfolio changes saved to Firebase for all visitors."))
+            .catch(error => {
+                console.error("Cloud portfolio save failed:", error);
+                toolStatus("Cloud save failed. Check Firestore Rules and connection.");
+            });
+    }
+}
+
+async function loadCloudPortfolio() {
+    if (!firestoreDB) return;
+    try {
+        const snapshot = await firestoreDB.collection("portfolio").doc("main").get();
+        if (snapshot.exists) {
+            appData = Object.assign({}, defaultData, snapshot.data());
+            appData.about = Object.assign({}, defaultData.about, appData.about || {});
+            appData.customSections = Array.isArray(appData.customSections) ? appData.customSections : [];
+            appData.socialLinks = appData.socialLinks || { github: "", linkedin: "", facebook: "" };
+            safeSet("rabbyPortfolioData", JSON.stringify(appData));
+            renderAll();
+            if (isAdminLoggedIn) loadAboutEditor();
+        }
+    } catch (error) {
+        console.error("Could not load cloud portfolio data:", error);
+    }
+}
+
+function renderAboutSection() {
+    const about = Object.assign({}, defaultData.about, appData.about || {});
+    const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value || ""; };
+    setText("about-name-display", about.name);
+    setText("about-email-display", about.email);
+    setText("about-department-display", about.department);
+    setText("about-institution-display", about.institution);
+    setText("about-focus-display", about.focus);
+    setText("about-description-display", about.description);
+}
+
+function loadAboutEditor() {
+    const about = Object.assign({}, defaultData.about, appData.about || {});
+    const fields = {
+        "about-name-input": about.name,
+        "about-email-input": about.email,
+        "about-department-input": about.department,
+        "about-institution-input": about.institution,
+        "about-focus-input": about.focus,
+        "about-description-input": about.description
+    };
+    Object.entries(fields).forEach(([id, value]) => { const el = document.getElementById(id); if (el) el.value = value || ""; });
+}
+
+function saveAboutSection() {
+    if (!isAdminLoggedIn) { toolStatus("Please sign in as Admin first."); return; }
+    const get = id => document.getElementById(id).value.trim();
+    const about = {
+        name: get("about-name-input"),
+        email: get("about-email-input"),
+        department: get("about-department-input"),
+        institution: get("about-institution-input"),
+        focus: get("about-focus-input"),
+        description: get("about-description-input")
+    };
+    if (!about.name || !about.email || !about.department || !about.institution || !about.description) {
+        toolStatus("Please fill in Name, Email, Department, Institution and Description."); return;
+    }
+    appData.about = about;
+    saveData();
+    renderAboutSection();
+    toolStatus("About section updated. Check Firebase save status above.");
 }
 
 function updateStats() {
@@ -1447,9 +1633,12 @@ function renderCerts() {
 
 function renderAll() {
 
+    renderAboutSection();
     renderSkills();
     renderProjects();
     renderCerts();
+    renderCustomSections();
+    renderSocialLinks();
     updateStats();
 
 }
@@ -1852,117 +2041,308 @@ function loadSMTPConfig() {
     }
 }
 
-function handleContactSubmit(e) {
-
+async function handleContactSubmit(e) {
     e.preventDefault();
+    const name = document.getElementById("sender-name").value.trim();
+    const email = document.getElementById("sender-email").value.trim();
+    const subject = document.getElementById("email-subject").value.trim();
+    const message = document.getElementById("sender-message").value.trim();
+    const log = document.getElementById("email-log");
+    const receiver = document.getElementById("smtp-user").value;
+    const serviceId = document.getElementById("smtp-service-id").value.trim();
+    const templateId = document.getElementById("smtp-template-id").value.trim();
+    const publicKey = document.getElementById("smtp-public-key").value.trim();
 
-    const name =
-        document.getElementById("sender-name").value;
+    let cloudSaved = false;
+    if (firestoreDB) {
+        try {
+            await firestoreDB.collection("messages").add({
+                name, email, subject, message,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            cloudSaved = true;
+            if (isAdminLoggedIn) loadCloudMessages();
+        } catch (error) {
+            console.error("Could not save contact message to Firestore:", error);
+        }
+    }
 
-    const email =
-        document.getElementById("sender-email").value;
-
-    const subject =
-        document.getElementById("email-subject").value;
-
-    const message =
-        document.getElementById("sender-message").value;
-
-    const log =
-        document.getElementById("email-log");
-
-    const receiver =
-        document.getElementById("smtp-user").value;
-
-    const serviceId =
-        document.getElementById("smtp-service-id").value.trim();
-
-    const templateId =
-        document.getElementById("smtp-template-id").value.trim();
-
-    const publicKey =
-        document.getElementById("smtp-public-key").value.trim();
-
-    if (
-        serviceId &&
-        templateId &&
-        publicKey &&
-        typeof emailjs !== "undefined"
-    ) {
-
-        log.textContent = "Sending email...";
-
-        emailjs.init(publicKey);
-
-        emailjs.send(serviceId, templateId, {
-
-            from_name: name,
-            from_email: email,
-            subject: subject,
-            message: message,
-            to_email: receiver
-
-        }).then(function() {
-
-            log.innerHTML = `
-                <div style="background:#dcfce7;color:#166534;padding:10px;border-radius:6px;">
-                    <strong>Email Sent Successfully!</strong>
-                    <br>
-                    Recipient: ${escapeHTML(receiver)}
-                </div>
-            `;
-
+    if (serviceId && templateId && publicKey && typeof emailjs !== "undefined") {
+        log.textContent = cloudSaved ? "Message saved. Sending email..." : "Sending email...";
+        try {
+            emailjs.init(publicKey);
+            await emailjs.send(serviceId, templateId, {
+                from_name: name, from_email: email, subject, message, to_email: receiver
+            });
+            log.innerHTML = `<div style="background:#dcfce7;color:#166534;padding:10px;border-radius:6px;"><strong>Email sent successfully!</strong><br>${cloudSaved ? "Your message was also saved to the admin inbox." : "Email sent, but cloud message storage was unavailable."}</div>`;
             document.getElementById("contactForm").reset();
-
-        }).catch(function(err) {
-
-            log.innerHTML = `
-                <div style="background:#fee2e2;color:#991b1b;padding:10px;border-radius:6px;">
-                    Email Error:
-                    ${escapeHTML(JSON.stringify(err))}
-                </div>
-            `;
-
-        });
-
+        } catch (error) {
+            console.error("EmailJS send failed:", error);
+            log.textContent = cloudSaved ? "Message saved to the admin inbox, but email delivery failed." : "Message could not be sent or saved. Please try again later.";
+        }
     } else {
-
-        const mailto =
-            "mailto:" + encodeURIComponent(receiver) +
-            "?subject=" + encodeURIComponent(subject) +
-            "&body=" + encodeURIComponent(
-                "Name: " + name +
-                "\nEmail: " + email +
-                "\n\n" + message
-            );
-
-        log.innerHTML = `
-            <div style="background:#fff7ed;color:#9a3412;padding:10px;border-radius:6px;">
-
-                <strong>EmailJS is not configured.</strong>
-
-                <p>
-                    No email has been sent yet.
-                    Configure EmailJS Service ID,
-                    Template ID and Public Key,
-                    or use the link below.
-                </p>
-
-                <a href="${mailto}"
-                    style="color:#1e40af;font-weight:bold;">
-                    Open email app
-                </a>
-
-            </div>
-        `;
-
+        if (cloudSaved) {
+            log.textContent = "Message sent to the portfolio admin successfully.";
+            document.getElementById("contactForm").reset();
+        } else {
+            log.textContent = "Message could not be saved. Please try again later.";
+        }
     }
 }
+
+// ============== PORTFOLIO ENHANCEMENTS ==============
+function toolStatus(message) {
+    const el = document.getElementById("admin-tools-status");
+    if (el) el.textContent = message;
+}
+
+function toggleTheme() {
+    const enabled = document.body.classList.toggle("dark-theme");
+    safeSet("rabbyTheme", enabled ? "dark" : "light");
+    const btn = document.getElementById("theme-toggle");
+    if (btn) btn.textContent = enabled ? "☀️ Light" : "🌙 Dark";
+}
+
+function loadTheme() {
+    const enabled = safeGet("rabbyTheme") === "dark";
+    document.body.classList.toggle("dark-theme", enabled);
+    const btn = document.getElementById("theme-toggle");
+    if (btn) btn.textContent = enabled ? "☀️ Light" : "🌙 Dark";
+}
+
+function loadProfileImage() {
+    const image = safeGet("rabbyProfileImage");
+    const img = document.getElementById("profile-photo");
+    if (img && image) { img.src = image; img.style.display = "block"; }
+}
+
+document.addEventListener("change", function(event) {
+    if (event.target && event.target.id === "profile-image-input") {
+        if (!isAdminLoggedIn) return;
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        if (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size > 2 * 1024 * 1024) {
+            alert("Please choose a PNG, JPG or WebP image under 2 MB.");
+            event.target.value = "";
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            safeSet("rabbyProfileImage", e.target.result);
+            loadProfileImage();
+            toolStatus("Profile image saved in this browser only. To share it publicly, use a hosted image URL.");
+        };
+        reader.readAsDataURL(file);
+    }
+});
+
+function removeProfileImage() {
+    if (!isAdminLoggedIn) return;
+    try { localStorage.removeItem("rabbyProfileImage"); } catch (e) {}
+    const img = document.getElementById("profile-photo");
+    img.removeAttribute("src"); img.style.display = "none";
+    toolStatus("Profile image removed from this browser.");
+}
+
+function saveSocialLinks() {
+    if (!isAdminLoggedIn) return;
+    const values = {
+        github: document.getElementById("social-github").value.trim(),
+        linkedin: document.getElementById("social-linkedin").value.trim(),
+        facebook: document.getElementById("social-facebook").value.trim()
+    };
+    for (const value of Object.values(values)) {
+        if (value && !/^https:\/\//i.test(value)) { alert("Social links must start with https://"); return; }
+    }
+    appData.socialLinks = values;
+    saveData(); renderSocialLinks(); toolStatus("Social links saved to Firebase for all visitors.");
+}
+
+function loadSocialLinkInputs() {
+    const links = appData.socialLinks || {};
+    document.getElementById("social-github").value = links.github || "";
+    document.getElementById("social-linkedin").value = links.linkedin || "";
+    document.getElementById("social-facebook").value = links.facebook || "";
+}
+
+function renderSocialLinks() {
+    const holder = document.getElementById("public-social-links");
+    if (!holder) return;
+    holder.replaceChildren();
+    const links = appData.socialLinks || {};
+    [["GitHub", links.github], ["LinkedIn", links.linkedin], ["Facebook", links.facebook]].forEach(([label, url]) => {
+        if (!url) return;
+        const a = document.createElement("a"); a.href = url; a.textContent = label;
+        a.target = "_blank"; a.rel = "noopener noreferrer"; holder.appendChild(a);
+    });
+}
+
+function saveSEOSettings() {
+    if (!isAdminLoggedIn) return;
+    const title = document.getElementById("seo-title").value.trim();
+    const description = document.getElementById("seo-description").value.trim();
+    if (title) document.title = title;
+    let meta = document.querySelector('meta[name="description"]');
+    if (!meta) { meta = document.createElement("meta"); meta.name = "description"; document.head.appendChild(meta); }
+    meta.content = description;
+    safeSet("rabbySEO", JSON.stringify({ title, description }));
+    toolStatus("SEO values applied in this browser. For search-engine updates, edit and redeploy the HTML source.");
+}
+
+function loadSEOSettings() {
+    try {
+        const saved = JSON.parse(safeGet("rabbySEO") || "{}");
+        if (saved.title) { document.title = saved.title; document.getElementById("seo-title").value = saved.title; }
+        if (saved.description) { document.getElementById("seo-description").value = saved.description; let m=document.querySelector('meta[name="description"]'); if(!m){m=document.createElement("meta");m.name="description";document.head.appendChild(m);} m.content=saved.description; }
+    } catch(e) {}
+}
+
+function previewCustomSection() {
+    const title = document.getElementById("custom-section-title").value.trim();
+    const content = document.getElementById("custom-section-content").value.trim();
+    if (!title || !content) { alert("Enter a title and content first."); return; }
+    document.getElementById("custom-preview-title").textContent = title;
+    document.getElementById("custom-preview-content").textContent = content;
+    document.getElementById("custom-section-preview").style.display = "block";
+}
+
+function saveCustomSection() {
+    if (!isAdminLoggedIn) return;
+    const title = document.getElementById("custom-section-title").value.trim();
+    const content = document.getElementById("custom-section-content").value.trim();
+    if (!title || !content) { alert("Enter a title and content."); return; }
+    appData.customSections.push({ id: "section-" + Date.now(), title, content });
+    document.getElementById("custom-section-title").value = "";
+    document.getElementById("custom-section-content").value = "";
+    document.getElementById("custom-section-preview").style.display = "none";
+    saveData(); renderCustomSections(); toolStatus("Custom section saved to Firebase for all visitors.");
+}
+
+function renderCustomSections() {
+    const publicHolder = document.getElementById("custom-sections-container");
+    const adminHolder = document.getElementById("custom-section-list");
+    if (!publicHolder || !adminHolder) return;
+    publicHolder.replaceChildren(); adminHolder.replaceChildren();
+    (appData.customSections || []).forEach((item, index) => {
+        const section = document.createElement("section"); section.className = "section"; section.id = item.id;
+        const h = document.createElement("h2"); h.textContent = item.title;
+        const p = document.createElement("p"); p.textContent = item.content;
+        section.append(h, p); publicHolder.appendChild(section);
+        if (isAdminLoggedIn) {
+            const row = document.createElement("div"); row.className = "admin-list-item";
+            const label = document.createElement("span"); label.textContent = item.title;
+            const del = document.createElement("button"); del.className = "secondary-btn"; del.textContent = "Delete";
+            del.onclick = function() { if (!confirm("Delete this section?")) return; appData.customSections.splice(index,1); saveData(); renderCustomSections(); };
+            row.append(label, del); adminHolder.appendChild(row);
+        }
+    });
+}
+
+async function setMaintenanceMode(enabled) {
+    if (!isAdminLoggedIn || !firestoreDB) return;
+    try {
+        await firestoreDB.collection("siteSettings").doc("status").set({
+            maintenance: !!enabled,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        document.getElementById("maintenance-status").textContent = enabled ? "Global maintenance mode enabled." : "Global maintenance mode disabled.";
+        document.getElementById("maintenance-screen").classList.toggle("active", !!enabled);
+    } catch (error) {
+        console.error("Maintenance setting failed:", error);
+        document.getElementById("maintenance-status").textContent = "Could not update global maintenance mode. Check Firestore Rules.";
+    }
+}
+
+async function checkMaintenanceMode() {
+    if (!firestoreDB) return;
+    try {
+        const doc = await firestoreDB.collection("siteSettings").doc("status").get();
+        const active = doc.exists && doc.data().maintenance === true;
+        if (active && !isAdminLoggedIn) document.getElementById("maintenance-screen").classList.add("active");
+    } catch (error) {
+        console.error("Could not read maintenance setting:", error);
+    }
+}
+function closeMaintenancePreview() { document.getElementById("maintenance-screen").classList.remove("active"); }
+
+function updateLocalVisitorCount() {
+    let count = Number(safeGet("rabbyLocalVisitCount") || 0);
+    if (!sessionStorage.getItem("rabbyVisitedThisSession")) {
+        count += 1; safeSet("rabbyLocalVisitCount", String(count));
+        sessionStorage.setItem("rabbyVisitedThisSession", "true");
+    }
+    const el = document.getElementById("local-visitor-count"); if (el) el.textContent = count;
+}
+
+async function loadCloudMessages() {
+    const holder = document.getElementById("local-message-list");
+    if (!holder) return;
+    if (!isAdminLoggedIn || !firestoreDB) {
+        holder.textContent = "Sign in as Admin to view messages.";
+        return;
+    }
+    holder.textContent = "Loading messages...";
+    try {
+        const snapshot = await firestoreDB.collection("messages").orderBy("createdAt", "desc").limit(50).get();
+        holder.replaceChildren();
+        if (snapshot.empty) { holder.textContent = "No messages received yet."; return; }
+        snapshot.forEach(doc => {
+            const message = doc.data();
+            const item = document.createElement("div"); item.className = "admin-list-item";
+            const textBox = document.createElement("div");
+            const title = document.createElement("strong"); title.textContent = message.subject || "Message";
+            const detail = document.createElement("p"); detail.style.fontSize = "12px";
+            const when = message.createdAt && message.createdAt.toDate ? message.createdAt.toDate().toLocaleString() : "Just received";
+            detail.textContent = `${message.name || "Visitor"} (${message.email || ""}) — ${when}`;
+            const body = document.createElement("p"); body.style.fontSize = "12px"; body.textContent = message.message || "";
+            textBox.append(title, detail, body); item.appendChild(textBox); holder.appendChild(item);
+        });
+    } catch (error) {
+        console.error("Could not load admin messages:", error);
+        holder.textContent = "Could not load messages. Check Firestore Rules.";
+    }
+}
+
+function renderLocalMessages() {
+    if (isAdminLoggedIn) loadCloudMessages();
+    else {
+        const holder = document.getElementById("local-message-list");
+        if (holder) holder.textContent = "Sign in as Admin to view messages.";
+    }
+}
+
+function loadAdminToolValues() {
+    loadAboutEditor(); loadSocialLinkInputs(); loadSEOSettings(); loadProfileImage();
+}
+
 
 // ================= BOOT APPLICATION =================
 
 loadSMTPConfig();
+loadTheme();
+loadAdminToolValues();
+updateLocalVisitorCount();
+renderLocalMessages();
 updateAuthUI();
+
+if (firebaseAuth) {
+    firebaseAuth.onAuthStateChanged(async function(user) {
+        isAdminLoggedIn = !!user && user.uid === "FgTvD5XYLGgyuFwOLmEAwNBk7cl1";
+        if (user && !isAdminLoggedIn) {
+            await firebaseAuth.signOut();
+            return;
+        }
+        updateAuthUI();
+        if (isAdminLoggedIn) {
+            loadCloudMessages();
+            loadAdminToolValues();
+        }
+        await checkMaintenanceMode();
+    });
+}
+
+loadCloudPortfolio();
+checkMaintenanceMode();
 
 </script>
 
